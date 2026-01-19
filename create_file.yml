@@ -1,0 +1,10 @@
+---
+- name: MyFileTestbook
+  hosts: all
+  become: true
+  tasks:
+  - name: Creating a file
+    file:
+      path: /home/ansiadmin/demofile
+      state: touch
+

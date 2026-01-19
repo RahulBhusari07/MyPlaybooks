@@ -1,0 +1,9 @@
+---
+- name: My Valult based playbook
+  hosts: all
+  become: true
+  tasks:
+  - name: Creating a file
+    file:
+      path: mytestfile
+      state: touch 

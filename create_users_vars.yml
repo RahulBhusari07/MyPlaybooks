@@ -1,0 +1,10 @@
+---
+- name: Creating user with Variables Playbook
+  hosts: all
+  become: true
+  vars_files:
+  - user.yml
+  tasks: 
+  - name: creating a {{user1}} 
+    user:
+      name: "{{user1}}"

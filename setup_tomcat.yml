@@ -1,0 +1,41 @@
+---
+- name: Setup Tomcat
+  hosts: all
+  become: true
+
+  vars:
+    version: 11
+
+  tasks:
+  - name: Install Java on RedHat
+    yum:
+     name: java
+     state: present
+    when: ansible_os_family == "RedHat"
+
+  - name: Install Java on Debian
+    apt:
+     name: default-jdk
+     state: present
+    when: ansible_os_family == "Debian"
+
+  - name: Downloading tomcat version {{version}}
+    get_url:
+      url: https://dlcdn.apache.org/tomcat/tomcat-{{version}}/v{{version}}.0.15/bin/apache-tomcat-{{version}}.0.15.tar.gz
+      dest: /opt
+
+  - name: Extract the tomcat 
+    unarchive:
+     src: /opt/apache-tomcat-{{version}}.0.15.tar.gz
+     dest: /opt
+     remote_src: yes 
+
+  - name: Executable permission of .sh file
+    file:
+     path: /opt/apache-tomcat-{{version}}.0.15/bin/startup.sh
+     mode: 0777
+  
+  - name: Executing the .sh file
+    shell: nohup ./startup.sh
+    args:
+     chdir: /opt/apache-tomcat-{{version}}.0.15/bin

@@ -1,0 +1,9 @@
+---
+- name: copying index html
+  hosts: all
+  become: yes
+  tasks: 
+  - name: copy a file
+    copy:
+      src: /home/ansiadmin/index.html
+      dest: /var/www/html/

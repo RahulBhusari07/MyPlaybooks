@@ -1,0 +1,9 @@
+---
+- name: Uninstall Packages
+  hosts: all
+  become: true
+  tasks:
+  - name: Remove a package
+    yum:
+      name: httpd
+      state: removed

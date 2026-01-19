@@ -1,0 +1,9 @@
+---
+- name: MyDirectTestbook
+  hosts: all
+  become: true
+  tasks:
+  - name: Creating a directory
+    file:
+      path: /home/ansiadmin/dir1
+      state: directory

@@ -1,0 +1,11 @@
+---
+- name: Creating the user with cmd 
+  hosts: all
+  become: true
+  vars_files:
+  - user.yml
+  tasks:
+  - name: crating the {{myuser}}
+    user:
+      name: "{{myuser}}"
+

@@ -1,0 +1,10 @@
+---
+- name: MyFileTestbook
+  hosts: all
+  become: true
+  tasks:
+  - name: Deleting a dir
+    file:
+      path: /home/ansiadmin/dir1
+      state: absent
+

@@ -1,0 +1,16 @@
+---
+- name: Handlers used in Ansible
+  hosts: webservers
+  become: true
+  tasks: 
+  - name: Install httpd pkg
+    yum:
+      name: httpd
+      state: present
+    notify: start httpd service
+    
+  handlers:
+  - name: start httpd service
+    service:
+       name: httpd
+       state: started 
